@@ -68,6 +68,7 @@ abbr -a gbd 'git branch -d'
 abbr -a gstash 'git stash'
 abbr -a gspop 'git stash pop'
 abbr -a gsl 'git stash list'
+abbr -a gsp 'git stash push -m '
 abbr -a grpo 'git remote prune origin'
 
 ##########

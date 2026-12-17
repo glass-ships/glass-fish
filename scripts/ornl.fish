@@ -2,7 +2,11 @@
 
 # set -gx GALAXY_URL "calvera-test.ornl.gov"
 
+abbr -a quicknxs "QT_ENABLE_HIGHDPI_SCALING=1 QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough quicknxs-gui"
+
 ### Mantid shortcuts ###
+
+abbr -a workbench "env LD_PRELOAD='/usr/lib/libdrm.so.2 /usr/lib/libdrm_amdgpu.so.1' mantidworkbench"
 
 function build-mantid -d "Build Mantid from source"
     echo "Building Mantid..."
@@ -36,10 +40,10 @@ function dev-bumps -d "Install local copy of bumps for testing in refl1d"
     uv build
     cd ~/dev/ornl/refl1d
     uv pip uninstall bumps
-    uv pip install ../bumps/dist/bumps-1.0.3-py3-none-any.whl
+    uv pip install ../bumps/dist/bumps-*.whl
 end
 
-function linkbumps -d "Link bumps to the refl1d directory"
+function link-bumps -d "Link bumps to the refl1d directory"
     cd ~/dev/ornl/bumps/bumps/webview/client
     bun install
     bun link
